@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | rptrace</title>
+  <meta name="description" content="Ruby wrapper for Linux ptrace(2) focused on building tracers and debugger-like tooling with a Ruby-friendly API.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">rptrace</a>
+    <a href="https://github.com/ydah/rptrace">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#overview-and-motivation">Overview and Motivation</a>
+<a href="#quick-start">Quick Start</a>
+<a href="#permission-guide">Permission Guide</a>
+<a href="#examples">Examples</a>
+<a href="#api-reference">API Reference</a>
+<a href="#limitations">Limitations</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/rptrace#readme">rptrace README on main</a>. Check the <a href="https://rubygems.org/gems/rptrace">published version</a> for release availability.</p>
+<h2 id="overview-and-motivation">Overview and Motivation</h2>
+<p>Linux <code>ptrace(2)</code> is powerful but low-level. This gem wraps process control, register/memory access, and syscall decoding behind a small Ruby API so you can build:</p>
+<ul>
+<li><code>strace</code>-like tools</li>
+<li>process instrumentation utilities</li>
+<li>debugger-oriented experiments</li>
+</ul>
+<h2 id="quick-start">Quick Start</h2>
+<pre><code class="language-ruby">require &quot;rptrace&quot;
+
+Rptrace.strace(&quot;/bin/ls&quot;, &quot;-la&quot;, &quot;/tmp&quot;) do |event|
+  next unless event.exit?
+
+  puts event
+end
+</code></pre>
+<p>Follow child processes/threads (clone/fork/vfork):</p>
+<pre><code class="language-ruby">Rptrace.strace(&quot;/usr/bin/ruby&quot;, &quot;-e&quot;, &quot;pid = fork { sleep 0.1 }; Process.wait(pid)&quot;, follow_children: true) do |event|
+  next unless event.enter?
+  puts &quot;pid=#{event.tracee.pid} #{event.syscall.name}&quot;
+end
+</code></pre>
+<p>Include seccomp stop events in trace stream:</p>
+<pre><code class="language-ruby">Rptrace.strace(&quot;/bin/ls&quot;, &quot;/tmp&quot;, yield_seccomp: true) do |event|
+  case event
+  when Rptrace::SyscallEvent
+    puts event if event.exit?
+  when Rptrace::SeccompEvent
+    warn event.to_s
+  end
+end
+</code></pre>
+<p>Set and clear a software breakpoint (x86_64):</p>
+<pre><code class="language-ruby">tracee = Rptrace::Tracee.attach(target_pid)
+bp = tracee.set_breakpoint(0x401000)
+# ...
+bp.restore
+</code></pre>
+<p>Inspect seccomp filter metadata and decoded BPF instructions:</p>
+<pre><code class="language-ruby">tracee = Rptrace::Tracee.attach(target_pid)
+tracee.enable_seccomp_events!
+supported = tracee.seccomp_supported?
+available = tracee.seccomp_filter_available?(index: 0)
+meta = tracee.seccomp_metadata(index: 0) # =&gt; { filter_off: 0, flags: ... }
+flag_names = tracee.seccomp_metadata_flag_names(index: 0) # =&gt; [:tsync, :log, ...]
+insns = tracee.seccomp_filter(index: 0)  # =&gt; [{ code:, jt:, jf:, k: }, ...]
+</code></pre>
+<h2 id="permission-guide">Permission Guide</h2>
+<p><code>ptrace</code> requires privilege on Linux:</p>
+<ul>
+<li>run as <code>root</code>, or</li>
+<li>run with <code>CAP_SYS_PTRACE</code>, and</li>
+<li>ensure Yama policy allows tracing (<code>/proc/sys/kernel/yama/ptrace_scope</code>)</li>
+</ul>
+<p>Integration specs are opt-in and require:</p>
+<pre><code class="language-bash">PTRACE_RUN_INTEGRATION=1 bundle exec rspec spec/integration
+</code></pre>
+<p>You can inspect local ptrace capability setup from Ruby:</p>
+<pre><code class="language-ruby">diagnostics = Rptrace.ptrace_permissions
+puts diagnostics # =&gt; { ptrace_privileged:, cap_sys_ptrace:, yama_ptrace_scope:, hints: [...] }
+</code></pre>
+<p>Fail fast with an actionable permission error:</p>
+<pre><code class="language-ruby">Rptrace.ensure_ptrace_privileged!(request: :attach)
+</code></pre>
+<h2 id="examples">Examples</h2>
+<ul>
+<li><code>examples/simple_strace.rb</code></li>
+<li><code>examples/syscall_counter.rb</code></li>
+<li><code>examples/file_access_tracer.rb</code></li>
+<li><code>examples/memory_reader.rb</code></li>
+</ul>
+<h2 id="api-reference">API Reference</h2>
+<ul>
+<li>Generate docs: <code>bundle exec yard doc</code></li>
+<li>Open index: <code>doc/index.html</code></li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Linux only</li>
+<li>Ruby 3.1+</li>
+<li>Architecture support: <code>x86_64</code> and <code>aarch64</code></li>
+<li>Integration tests require ptrace permission (<code>root</code> or <code>CAP_SYS_PTRACE</code>)</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/rptrace">RubyGems</a>
+  <a href="https://github.com/ydah/rptrace#readme">README</a>
+  <a href="https://github.com/ydah/rptrace/issues">Issues</a>
+</footer>
+</body>
+</html>

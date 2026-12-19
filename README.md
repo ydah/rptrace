@@ -1,27 +1,17 @@
-<div align="center">
-
-# rptrace
+<h1 align="center">
+  <a href="https://ydah.github.io/rptrace/"><img src="docs/gem.svg" width="80" alt=""></a><br>
+  rptrace
+</h1>
 
 <p align="center">
   <a href="https://rubygems.org/gems/rptrace"><img src="https://img.shields.io/gem/v/rptrace?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
-  <a href="https://rubygems.org/gems/rptrace"><img src="https://img.shields.io/gem/dt/rptrace?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
   <a href="rptrace.gemspec"><img src="https://img.shields.io/badge/Ruby-3.1%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.1.0"></a>
   <a href="https://github.com/ydah/rptrace/actions/workflows/main.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/rptrace/main.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ydah/rptrace/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/rptrace/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
-  <a href="https://github.com/ydah/rptrace/actions/workflows/zizmor.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/rptrace/zizmor.yml?style=flat-square&amp;branch=main&amp;label=zizmor" alt="zizmor status"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-history-626b80?style=flat-square" alt="Changelog"></a>
-  <a href="https://github.com/ydah/rptrace/issues"><img src="https://img.shields.io/github/issues/ydah/rptrace?style=flat-square&amp;label=issues" alt="Open issues"></a>
+  <a href="https://ydah.github.io/rptrace/">Website</a> · <a href="https://ydah.github.io/rptrace/reference/">Reference Guide</a> · <a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a> · <a href="#examples">Examples</a>
 </p>
-
-<p align="center">
-  <a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a> · <a href="#examples">Examples</a> · <a href="#development">Development</a>
-</p>
-
-</div>
 
 `rptrace` is a Ruby wrapper for Linux `ptrace(2)` focused on building tracers and debugger-like tooling with a Ruby-friendly API.
 
