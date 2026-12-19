@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>rptrace</title>
-  <path fill="#21a687" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#3bd892" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#187b77" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#29d196" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M20 41h10l6-17 8 32 6-15h10" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>rptrace — Steps along a process trace</title>
+  <path stroke="#0A9CA2" stroke-width="6" fill="none" d="M8 81H27V62H49V37H72V17H91"/>
+  <ellipse fill="#2C4678" cx="28" cy="62" rx="9" ry="9"/>
+  <ellipse fill="#2C4678" cx="49" cy="37" rx="9" ry="9"/>
+  <ellipse fill="#F45255" cx="72" cy="17" rx="10" ry="10"/>
+  <path fill="#3769AC" d="M60 52 96 68 80 73 75 91Z"/>
 </svg>
